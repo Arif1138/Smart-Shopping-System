@@ -1,35 +1,34 @@
-# 🛒 E-Commerce Smart Cart System
+# Shopping Mall Simulator (Java)
 
-A Java-based shopping cart simulation demonstrating core **Object-Oriented Programming (OOP)** principles, specifically **Inheritance**, **Polymorphism**, and **Dynamic List Management**.
+A Java-based object-oriented shopping simulation demonstrating **abstract classes**, **interfaces**, **inheritance**, **polymorphism**, and dynamic `ArrayList` management.
 
-## 🚀 Project Overview
-This project simulates a backend logic for an e-commerce store where different types of products (e.g., Technology, Clothing) share common attributes but behave differently regarding price calculations (taxes, discounts). Unlike traditional static array implementations, this project utilizes `ArrayList` for dynamic inventory management.
+## Project Overview
 
-## 🛠 Key Features & Concepts
-* **Inheritance:** A base `Product` class is extended by `Technology` and `Clothing` subclasses to share common fields like `name` and `price`.
-* **Polymorphism:** The `calculatePrice()` method is overridden in subclasses to apply specific logic (e.g., adding tax to electronics or applying seasonal discounts to clothing) dynamically at runtime.
-* **Dynamic Collections:** Uses `Java ArrayList` instead of fixed-size arrays to manage the shopping cart, allowing for flexible product additions without manual resizing logic.
-* **Encapsulation:** Proper use of private fields, getters/setters, and constructors to ensure data integrity.
-* **Super Keyword:** Efficiently initializes parent class attributes from child constructors using `super()`.
+This repository contains the `ShoppingMallSimulator` package, modeling food and clothing items with different VAT rates, markup multipliers, vegan ingredient info, and washing instructions.
 
-## 📂 Class Structure
-* **`Product` (Parent):** Base entity representing a generic item with a name and raw price.
-* **`Technology` (Child):** Extends `Product`. Adds attributes like `brand` and `hasWarranty`. It overrides `calculatePrice` to include a tax rate.
-* **`Clothing` (Child):** Extends `Product`. Adds attributes like `size` and `material`. It overrides `calculatePrice` to apply a discount.
-* **`ShoppingCart`:** Manages the list of products using `ArrayList<Product>` and calculates the total cart cost using a polymorphic loop.
+## Class Structure
 
-## 💻 Usage Example
+- **`Item` (Abstract Base Class):** Holds `vat` and `basePrice`, and defines abstract `calculatePrice()`.
+- **`Food` (Abstract Subclass):** Extends `Item` with `8%` VAT (`setVat(0.08)`).
+  - **`Dairy`:** Extends `Food` (default price `8.0`, multiplier `1.30`).
+  - **`Fruit`:** Extends `Food`, implements `Vegan` and `Washable` (default price `6.0`, multiplier `1.20`).
+  - **`Vegetable`:** Extends `Food`, implements `Washable` and `Vegan` (default price `10.0`, multiplier `1.25`).
+- **`Clothing` (Abstract Subclass):** Extends `Item`, implements `Washable`, with `18%` VAT (`setVat(0.18)`).
+  - **`Top`:** Extends `Clothing` (default price `20.0`, multiplier `1.20`).
+  - **`Trousers`:** Extends `Clothing` (default price `40.0`, multiplier `1.20`).
+  - **`Underware`:** Extends `Clothing` (default price `30.0`, multiplier `1.45`).
+- **`Vegan` (Interface):** Declares `madeOf()`.
+- **`Washable` (Interface):** Declares `howToWash()`.
+- **`ShoppingMall`:** Manages the static `ArrayList<Item>` collection with item helper methods and `bill()`.
+- **`Test`:** Entry-point class demonstrating item additions, `printContent()`, `printWashingInstructions()`, and `bill()`.
 
-```java
-public static void Test1(String[] args) {
-    ShoppingCart cart = new ShoppingCart();
+## Build & Run
 
-    
-    Product laptop = new Technology("Gaming Laptop", 1500.0, "BrandX", true);
-    Product tShirt = new Clothing("Cotton T-Shirt", 20.0, "L", "Cotton");
+Compile and run from the repository root (requires JDK 8+):
 
-    cart.addProduct(laptop); 
-    cart.addProduct(tShirt);
+```bash
+javac -encoding UTF-8 -d out src/ShoppingMallSimulator/*.java
+java -cp out ShoppingMallSimulator.Test
+```
 
-    System.out.println("Total Cart Amount: " + cart.calculateTotal());
-}
+> **Note on original source behavior:** The original `ShoppingMall.java` declares `private static ArrayList<Item> items;` without initializing it (`new ArrayList<>()`). The source files are preserved verbatim without altering the original logic.
