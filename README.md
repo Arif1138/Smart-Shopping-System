@@ -30,5 +30,3 @@ Compile and run from the repository root (requires JDK 8+):
 javac -encoding UTF-8 -d out src/ShoppingMallSimulator/*.java
 java -cp out ShoppingMallSimulator.Test
 ```
-
-> **Note on original source behavior:** The original `ShoppingMall.java` declares `private static ArrayList<Item> items;` without initializing it (`new ArrayList<>()`). The source files are preserved verbatim without altering the original logic.

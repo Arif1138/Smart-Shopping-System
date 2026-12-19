@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class ShoppingMall {
 	
-	private static ArrayList<Item> items;
+	private static ArrayList<Item> items = new ArrayList<>();
 
 	public static ArrayList<Item> getItems() {
 		return items;
